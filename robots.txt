@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marcuzo-hue.github.io/handpan/sitemap.xml
