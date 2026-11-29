@@ -181,6 +181,9 @@ def render(meta, body):
   <nav class="nav" id="nav" aria-label="Huvudmeny"><ul>
 {nav}
   </ul></nav>
+  <a class="icon-btn" href="sok.html" aria-label="Sök på sidan" title="Sök">
+   <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </a>
   <button class="icon-btn" id="theme-btn" aria-label="Växla mörkt/ljust läge" title="Mörkt/ljust läge">
    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
   </button>
@@ -206,11 +209,18 @@ def render(meta, body):
 
 def main():
     pages = []
+    search = []
     for p in sorted(SRC.glob("*.html")):
         meta, body = parse(p)
         out = ROOT / f"{meta['slug']}.html"
         out.write_text(render(meta, body), encoding="utf-8")
         pages.append(meta)
+        if meta["slug"] not in ("404", "sok"):
+            parts = re.split(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', body)
+            search.append({"t": meta.get("h1", meta["title"]), "u": href(meta["slug"]), "x": strip_tags(parts[0])[:4000]})
+            for i in range(1, len(parts), 3):
+                search.append({"t": meta.get("h1", meta["title"]) + " › " + strip_tags(parts[i + 1]),
+                               "u": href(meta["slug"]) + "#" + parts[i], "x": strip_tags(parts[i + 2])[:4000]})
         print("byggde", out.name)
     # sitemap
     prio = {"index": "1.0"}
@@ -222,7 +232,10 @@ def main():
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}\n</urlset>\n',
         encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
-    print("sitemap.xml och robots.txt klara")
+    for e in search:
+        e["x"] = re.sub(r"\s+", " ", e["x"]).strip()
+    (ROOT / "assets" / "search-index.json").write_text(json.dumps(search, ensure_ascii=False), encoding="utf-8")
+    print("sitemap.xml, robots.txt och sökindex klara")
 
 
 if __name__ == "__main__":

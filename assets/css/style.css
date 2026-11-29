@@ -187,3 +187,7 @@ details[open] summary { margin-bottom: 8px; }
 .filter-bar button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
 @media print { .site-header, .site-footer, .toc, .player { display: none; } body { background: #fff; color: #000; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+.results { padding-left: 1.2em; }
+.results li { margin-bottom: 14px; }
+.results span { color: var(--muted); font-size: .93rem; }
+.header-inner a.icon-btn { color: var(--text); }
