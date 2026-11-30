@@ -1,6 +1,7 @@
 /* Skaldata för den virtuella handpanen. Tonfält listas från lägsta till högsta.
    Layouter varierar mellan tillverkare – detta är vanliga standardvarianter. */
 window.HANDPAN_SCALES = {
+  'd-aegean-20':   { name: 'D Aegean 20 (Ayasa)',  ding: 'D3',  notes: ['F#3','A3','C#4','D4','F#4','G#4','A4','C#5','D5','F#5','G#5','A5'], bottom: ['B2','E3','G#3','B3','E4','B4','E5'], mood: 'Utökad D-lydisk skala med 20 toner (12 på ovansidan + Ding, 7 bottentoner). Ljus, svävande och hoppfull, med F#-moll som mörkare färg och ett djupt B2 i botten.' },
   'd-kurd-9':      { name: 'D Kurd (9)',           ding: 'D3',  notes: ['A3','Bb3','C4','D4','E4','F4','G4','A4'], mood: 'Den klassiska nybörjarskalan: naturligt moll, fyllig, varm och mångsidig.' },
   'd-kurd-10':     { name: 'D Kurd (10)',          ding: 'D3',  notes: ['A3','Bb3','C4','D4','E4','F4','G4','A4','C5'], mood: 'D Kurd med en extra hög ton, mer utrymme för melodier.' },
   'd-amara':       { name: 'D Amara / Celtic Minor', ding: 'D3', notes: ['A3','C4','D4','E4','F4','G4','A4','C5'], mood: 'Öppen, mjuk och meditativ. Som Kurd men utan det låga B♭.' },

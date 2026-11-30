@@ -76,10 +76,13 @@
       fg.appendChild(el('stop', { offset: '0%', 'stop-color': '#a8875f' }));
       fg.appendChild(el('stop', { offset: '100%', 'stop-color': '#5b4632' }));
       defs.appendChild(fg); svg.appendChild(defs);
+      var bottom = s.bottom || [];
+      svg.setAttribute('viewBox', bottom.length ? '0 0 400 670' : '0 0 400 400');
       svg.appendChild(el('circle', { cx: 200, cy: 200, r: 196, fill: 'url(#shell)', stroke: '#16120e', 'stroke-width': 3 }));
 
       var notes = s.notes, n = notes.length, step = 360 / n, a4 = parseFloat(tune.value);
       keyMap = {};
+      var keys = '123456789qwertyuiopasfghjklzxcvbnm';
       function addField(name, x, y, rx, ry, rot, key) {
         var g = el('g', { 'class': 'field', tabindex: 0, role: 'button', 'aria-label': 'Spela ' + pretty(name) });
         var shape = el('ellipse', { cx: x, cy: y, rx: rx, ry: ry, fill: 'url(#fieldg)', stroke: '#2a2118', 'stroke-width': 2, transform: 'rotate(' + rot + ' ' + x + ' ' + y + ')' });
@@ -90,20 +93,32 @@
         function play(e) { if (e) e.preventDefault(); strike(f, 1); g.classList.add('hit'); setTimeout(function () { g.classList.remove('hit'); }, 160); }
         g.addEventListener('pointerdown', play);
         g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') play(e); });
-        keyMap[key] = play;
+        if (key) keyMap[key] = play;
         svg.appendChild(g);
       }
       // Ding i mitten
       addField(s.ding, 200, 200, 44, 44, 0, 'd');
-      // Tonfält i sicksack, lägsta längst ned
+      // Tonfält i sicksack, lägsta längst ned. Fler toner ger mindre fält.
+      var base = n > 10 ? 34 : 38, shrink = n > 10 ? 1.0 : 1.4;
       notes.forEach(function (name, i) {
         var k = Math.ceil(i / 2), side = i % 2 ? -1 : 1;
         var ang = (90 + side * k * step) * Math.PI / 180;
-        var r = 130, x = 200 + r * Math.cos(ang), y = 200 + r * Math.sin(ang);
-        var size = 38 - i * 1.4;
-        addField(name, x, y, size * 0.78, size, (ang * 180 / Math.PI) - 90 + 90, String(i + 1));
+        var r = n > 10 ? 138 : 130, x = 200 + r * Math.cos(ang), y = 200 + r * Math.sin(ang);
+        var size = Math.max(22, base - i * shrink);
+        addField(name, x, y, size * 0.78, size, (ang * 180 / Math.PI), keys[i]);
       });
-      info.textContent = 'Ding ' + pretty(s.ding) + '  |  ' + notes.map(pretty).join('  ');
+      // Bottentoner: undersidan visas som en mindre panna nedanför
+      if (bottom.length) {
+        svg.appendChild(el('circle', { cx: 200, cy: 550, r: 112, fill: 'url(#shell)', stroke: '#16120e', 'stroke-width': 3 }));
+        svg.appendChild(el('ellipse', { cx: 200, cy: 550, rx: 26, ry: 20, fill: '#0d0b08' }));
+        var lbl = el('text', { x: 200, y: 426, 'text-anchor': 'middle', style: 'fill:currentColor;font-size:14px' }); lbl.textContent = 'Undersida (bottentoner)'; svg.appendChild(lbl);
+        var bs = 360 / bottom.length;
+        bottom.forEach(function (name, i) {
+          var ang = (90 + i * bs) * Math.PI / 180, x = 200 + 76 * Math.cos(ang), y = 550 + 76 * Math.sin(ang);
+          addField(name, x, y, 17, 21, ang * 180 / Math.PI, keys[notes.length + i]);
+        });
+      }
+      info.textContent = 'Ding ' + pretty(s.ding) + '  |  ' + notes.map(pretty).join('  ') + (bottom.length ? '  |  under: ' + bottom.map(pretty).join('  ') : '');
       if (desc) desc.textContent = s.mood || '';
     }
     sel.addEventListener('change', draw); tune.addEventListener('change', draw);

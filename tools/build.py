@@ -31,7 +31,7 @@ NAV = [
     ("ordlista", "Ordlista"),
 ]
 FOOTER = [
-    ("Lär dig", [("lar-dig-spela", "Grundkurs i 10 lektioner"), ("ovningar", "Övningar & grooves"), ("kurser", "Onlinekurser"), ("youtube", "YouTube-kanaler"), ("skalor", "Skalor & spela i webbläsaren")]),
+    ("Lär dig", [("lar-dig-spela", "Grundkurs i 10 lektioner"), ("ovningar", "Övningar & grooves"), ("kurser", "Onlinekurser"), ("youtube", "YouTube-kanaler"), ("skalor", "Skalor & spela i webbläsaren"), ("d-aegean-20", "Guide: D Aegean 20")]),
     ("Fördjupning", [("vad-ar-en-handpan", "Så fungerar en handpan"), ("historia", "Historia: från Hang till handpan"), ("artister", "Artister"), ("ordlista", "Ordlista A–Ö")]),
     ("Köpa & äga", [("kopguide", "Köpguide"), ("tillverkare", "Tillverkare"), ("skotsel", "Skötsel & rostskydd"), ("gemenskap", "Gemenskap, appar & festivaler"), ("inspelning", "Spela in & uppträda"), ("fragor-och-svar", "Vanliga frågor")]),
 ]
