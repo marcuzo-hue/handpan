@@ -146,7 +146,7 @@ scripts: assets/js/scales.js, assets/js/handpan-player.js, assets/js/ova-data.js
    <li><strong>Spela hela följden</strong> loopar följden i valt tempo. Spela med och sänk tempot om det går för fort. Skärmen hålls tänd medan den spelar.</li>
    <li>V = vänster hand, H = höger hand. Det är ett förslag efter var fältet sitter, gör det som känns bekvämt.</li>
   </ol>
-  <p>Mer om skalan, alla ackord och grooves: <a href="d-aegean-20.html">guiden till D Aegean 20</a>.</p>
+  <p>Ny på instrumentet? Börja med <a href="aegean-kurs.html">kursen</a>. Mer om skalan, alla ackord och grooves: <a href="d-aegean-20.html">guiden till D Aegean 20</a>.</p>
  </details>
  <details class="ova-help">
   <summary>Alla {len(PROGS)} följder</summary>
