@@ -18,6 +18,7 @@ SITE = "Allt om handpan"
 TODAY = datetime.date.today().isoformat()
 
 NAV = [
+    ("ova", "Öva: mina ackord"),
     ("vad-ar-en-handpan", "Instrumentet"),
     ("historia", "Historia"),
     ("skalor", "Skalor"),
