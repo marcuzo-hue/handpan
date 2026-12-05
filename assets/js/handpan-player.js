@@ -3,7 +3,6 @@
   'use strict';
   var SCALES = window.HANDPAN_SCALES || {};
   var players = document.querySelectorAll('[data-handpan-player]');
-  if (!players.length) return;
 
   var ctx = null, master = null;
   function audio() {
@@ -50,6 +49,9 @@
     nf.type = 'bandpass'; nf.frequency.value = f * 4; ng.gain.value = 0.05 * vel;
     ns.buffer = buf; ns.connect(nf); nf.connect(ng); ng.connect(master); ns.start(t);
   }
+
+  window.HandpanAudio = { strike: strike, freq: freq, pretty: pretty };
+  if (!players.length) return;
 
   var SVGNS = 'http://www.w3.org/2000/svg';
   function el(tag, attrs) { var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }

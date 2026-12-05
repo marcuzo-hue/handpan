@@ -1,0 +1,87 @@
+---
+title: Övningsläge D Aegean 20 – ackordföljder steg för steg
+h1: Övningsläge: ackordföljder för D Aegean 20
+crumb: Övningsläge
+description: Övningsläge för D Aegean 20 att ha på mobilen medan du spelar: 31 ackordföljder steg för steg, var tonerna sitter, vilken hand och i vilken ordning, med tempo och loop.
+keywords: D Aegean 20 övning, handpan ackordföljder, handpan övningsläge, lydiska ackordföljder, handpan steg för steg, handpan ackord mobil
+layout: raw
+scripts: assets/js/scales.js, assets/js/handpan-player.js, assets/js/ova-data.js, assets/js/ova.js
+---
+<div class="ova" id="ova">
+ <h1 class="sr-only">Övningsläge: ackordföljder för D Aegean 20</h1>
+ <div class="ova-top">
+  <button type="button" class="ova-nav" data-act="prevProg" aria-label="Föregående följd">‹</button>
+  <label class="ova-pick"><span class="sr-only">Välj följd</span><select id="ova-prog"></select></label>
+  <button type="button" class="ova-nav" data-act="nextProg" aria-label="Nästa följd">›</button>
+ </div>
+ <p class="ova-meta"><span id="ova-level"></span> <span id="ova-mood"></span></p>
+ <div class="ova-chips" id="ova-chips" role="group" aria-label="Ackorden i följden"></div>
+ <div class="ova-now">
+  <div><span class="ova-step" id="ova-stepno"></span><div class="ova-chord" id="ova-chord">Dmaj7</div></div>
+  <div class="ova-beats" id="ova-beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ </div>
+ <p class="ova-feel" id="ova-feel"></p>
+ <svg class="pan-svg ova-svg" id="ova-svg" viewBox="-66 -66 532 532" role="group" aria-label="Notkarta, ackordets toner är numrerade i spelordning"></svg>
+ <p class="ova-legend"><span><i></i>ovansidan</span> <span><i class="u"></i>undersidan</span> <span><i class="l"></i>spela nu (siffran = ordning)</span></p>
+ <ol class="ova-notes" id="ova-notes" aria-live="polite"></ol>
+ <div class="ova-ctrl">
+  <button type="button" class="ova-btn" data-act="prev" aria-label="Föregående ackord">◀</button>
+  <button type="button" class="ova-btn main" data-act="play" id="ova-play">▶ Spela</button>
+  <button type="button" class="ova-btn" data-act="next" aria-label="Nästa ackord">▶▶</button>
+ </div>
+ <div class="ova-ctrl two">
+  <button type="button" class="ova-btn" data-act="auto" id="ova-auto" aria-pressed="false">⟳ Spela hela följden</button>
+  <button type="button" class="ova-btn" data-act="mode" id="ova-mode" aria-pressed="false">Ton för ton</button>
+ </div>
+ <label class="ova-tempo">Tempo <input type="range" id="ova-bpm" min="30" max="120" step="5" value="60"> <output id="ova-bpmv">60</output> bpm</label>
+ <p class="ova-tip" id="ova-tip"></p>
+ <details class="ova-help">
+  <summary>Så använder du övningsläget</summary>
+  <ol>
+   <li>Välj en följd högst upp. Börja med <strong>Nybörjare</strong>.</li>
+   <li>Kartan visar ditt instrument ovanifrån. Närmast dig är nederkanten. Fälten med streckad kant sitter på <strong>undersidan</strong>.</li>
+   <li>Tonerna som lyser är ackordet just nu. <strong>Siffran</strong> visar i vilken ordning du slår dem, och listan under kartan säger vilken hand.</li>
+   <li>Tryck <strong>▶ Spela</strong> för att höra ackordet, och <strong>▶▶</strong> för nästa ackord.</li>
+   <li><strong>Ton för ton</strong>: varje tryck på ▶▶ går fram en ton i taget. Bra när du lär dig var tonerna sitter.</li>
+   <li><strong>Spela hela följden</strong> loopar följden i valt tempo. Spela med och sänk tempot om det går för fort. Skärmen hålls tänd medan den spelar.</li>
+   <li>V = vänster hand, H = höger hand. Det är ett förslag efter var fältet sitter, gör det som känns bekvämt.</li>
+  </ol>
+  <p>Mer om skalan, alla ackord och grooves: <a href="d-aegean-20.html">guiden till D Aegean 20</a>.</p>
+ </details>
+ <details class="ova-help">
+  <summary>Alla 31 följder</summary>
+  <ol>
+<li><strong>Bara ovansidan</strong> (nybörjare): D hög – F#m hög – Dmaj7 hög – A hög</li>
+<li><strong>Lydisk gunga</strong> (nybörjare): D – E</li>
+<li><strong>Dingen stannar kvar</strong> (nybörjare): Dmaj7 – E/D</li>
+<li><strong>Vemod och ljus</strong> (nybörjare): F#m – E</li>
+<li><strong>Hem och tillbaka</strong> (nybörjare): D – A</li>
+<li><strong>Upp och ner</strong> (nybörjare): A – E</li>
+<li><strong>Mörkt ankare</strong> (nybörjare): Bm – A</li>
+<li><strong>Öppna dörren</strong> (nybörjare): Dsus2 – D</li>
+<li><strong>Moll möter dur</strong> (nybörjare): F#m – D</li>
+<li><strong>Den drömska lydiska följden</strong> (mellannivå): Dmaj7 – E – F#m7 – E</li>
+<li><strong>Varm melankoli</strong> (mellannivå): Bm7 – A – Dmaj7 – E</li>
+<li><strong>Den svävande popföljden</strong> (mellannivå): F#m – D – A – E</li>
+<li><strong>Lydisk vaggvisa</strong> (mellannivå): D – E/D – D – E/D hög</li>
+<li><strong>Popföljden</strong> (mellannivå): A – E – F#m – D</li>
+<li><strong>Kanon i D</strong> (mellannivå): D – A – Bm – F#m</li>
+<li><strong>Melankolisk pop</strong> (mellannivå): Bm – D – A – E</li>
+<li><strong>Längtan</strong> (mellannivå): F#m – Bm – E7 – A</li>
+<li><strong>Klättraren</strong> (mellannivå): Bm – C#m – D – E</li>
+<li><strong>Morgonluft</strong> (mellannivå): Dadd9 – A – E – F#m</li>
+<li><strong>Vila och upplösning</strong> (mellannivå): A – Esus4 – E – A</li>
+<li><strong>Nostalgi</strong> (mellannivå): D6 – E – Dmaj7 – E</li>
+<li><strong>Djupet</strong> (mellannivå): Bm – Bsus4 – Bm – E</li>
+<li><strong>Filmmusik</strong> (avancerad): Dmaj7#11 – Bm7 – F#m7 – E</li>
+<li><strong>Jazzigt ljus</strong> (avancerad): Amaj7 – Dmaj7 – C#m7 – F#m7</li>
+<li><strong>Ljusets återkomst</strong> (avancerad): G#ø – C#m – F#m – Dmaj7#11</li>
+<li><strong>Svävande nior</strong> (avancerad): Dmaj9 – Eadd9 – F#m9 – E</li>
+<li><strong>Ambient natt</strong> (avancerad): Bm9 – Dmaj7 – E – F#m9</li>
+<li><strong>Episk</strong> (avancerad): F#m – C#m – D – A</li>
+<li><strong>Fallande trappan</strong> (avancerad): Dmaj7 – C#m7 – Bm7 – A</li>
+<li><strong>Väntan</strong> (avancerad): F#sus4 – F#m – Asus2 – A</li>
+<li><strong>Lydisk resa</strong> (avancerad): D – E – F#m – E – Bm – C#m – D – E</li>
+  </ol>
+ </details>
+</div>

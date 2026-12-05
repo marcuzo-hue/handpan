@@ -95,6 +95,8 @@ lead: Den här sidan är byggd för en enda skala: D Aegean 20, en utökad D-lyd
  <p class="scale-notes"></p>
 </div>
 
+<p class="callout"><strong>Spela med telefonen bredvid dig:</strong> <a href="ova.html">Övningsläget</a> visar en ackordföljd i taget med numrerad spelordning, hand och sida, tempo och loop. 31 följder från nybörjare till avancerad.</p>
+
 <h2 id="notkarta">Notkartan</h2>
 <p>Kartan visar instrumentet ovanifrån. Tonerna <strong>innanför ringen</strong> sitter på ovansidan: Dingen D3 i mitten, sedan F#3 längst ned närmast dig och vidare uppåt i sicksack, med de högsta tonerna (F#5, G#5, A5) som små fält innanför ringen. Tonerna med <strong>streckad kant utanför ringen</strong> sitter på undersidan, ungefär under den plats de visas: B2 längst bort från dig, E3 nere till vänster, G#3 nere till höger och så vidare.</p>
 <div class="table-wrap"><table>
@@ -115,7 +117,7 @@ lead: Den här sidan är byggd för en enda skala: D Aegean 20, en utökad D-lyd
 </tbody></table></div>
 
 <h2 id="foljder">Tio ackordföljder</h2>
-<p>Spela varje ackord som ett långsamt arpeggio (en ton i taget, nedifrån och upp) och låt det klinga i ungefär fyra slag innan nästa. Knappen "Spela följden" visar och spelar hela följden på kartan.</p>
+<p>Spela varje ackord som ett långsamt arpeggio (en ton i taget, nedifrån och upp) och låt det klinga i ungefär fyra slag innan nästa. Knappen "Spela följden" visar och spelar hela följden på kartan. Vill du lära dig dem steg för steg, med fler följder? Öppna <a href="ova.html">övningsläget</a> på telefonen.</p>
 {progs}
 
 <h2 id="arpeggion">Så spelar du ackorden</h2>
