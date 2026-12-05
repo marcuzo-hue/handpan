@@ -63,6 +63,43 @@
     });
     var initial = box.getAttribute('data-scale'); if (initial && SCALES[initial]) sel.value = initial;
 
+    var chordBar = box.querySelector('.chord-bar');
+    function highlight(notes) {
+      svg.querySelectorAll('.field').forEach(function (g) { g.classList.toggle('lit', notes.indexOf(g.getAttribute('data-note')) !== -1); });
+    }
+    function strum(notes) {
+      highlight(notes);
+      notes.forEach(function (n, i) {
+        var g = svg.querySelector('.field[data-note="' + n + '"]');
+        setTimeout(function () { if (g) g._play(); }, i * 110);
+      });
+    }
+    box._strum = strum;
+    function renderChords(s) {
+      if (!chordBar) return;
+      chordBar.innerHTML = '';
+      chordBar.hidden = !s.chords;
+      if (!s.chords) return;
+      Object.keys(s.chords).forEach(function (name) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = name;
+        b.title = s.chords[name].map(pretty).join(' ');
+        b.addEventListener('click', function () {
+          chordBar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          strum(s.chords[name]);
+          if (chordNotes) chordNotes.textContent = name + ': ' + s.chords[name].map(function (n) { return pretty(n) + (s.bottom && s.bottom.indexOf(n) !== -1 ? ' (under)' : ''); }).join(' · ');
+        });
+        chordBar.appendChild(b);
+      });
+    }
+    var chordNotes = box.querySelector('.chord-notes');
+    var sideBar = box.querySelector('.side-bar');
+    if (sideBar) sideBar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      sideBar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      svg.setAttribute('data-side', b.getAttribute('data-side'));
+    });
+
     function draw() {
       var s = SCALES[sel.value]; if (!s) return;
       while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -77,8 +114,9 @@
       fg.appendChild(el('stop', { offset: '100%', 'stop-color': '#5b4632' }));
       defs.appendChild(fg); svg.appendChild(defs);
       var bottom = s.bottom || [];
-      svg.setAttribute('viewBox', bottom.length ? '0 0 400 670' : '0 0 400 400');
-      svg.appendChild(el('circle', { cx: 200, cy: 200, r: 196, fill: 'url(#shell)', stroke: '#16120e', 'stroke-width': 3 }));
+      svg.setAttribute('viewBox', s.map ? '-66 -66 532 532' : bottom.length ? '0 0 400 670' : '0 0 400 400');
+      svg.classList.toggle('is-map', !!s.map);
+      svg.appendChild(el('circle', { cx: 200, cy: 200, r: s.map ? 166 : 196, fill: 'url(#shell)', stroke: '#16120e', 'stroke-width': 3 }));
 
       var notes = s.notes, n = notes.length, step = 360 / n, a4 = parseFloat(tune.value);
       keyMap = {};
@@ -94,7 +132,24 @@
         g.addEventListener('pointerdown', play);
         g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') play(e); });
         if (key) keyMap[key] = play;
+        g.setAttribute('data-note', name);
+        g._play = play;
         svg.appendChild(g);
+        return g;
+      }
+      if (s.map) {
+        // Exakt notkarta: [x, y, storlek, sida] där sida 'u' = undersidan (visas utanför skalet, streckad)
+        var all = [s.ding].concat(s.notes, bottom), ki = 0;
+        all.forEach(function (name) {
+          var m = s.map[name]; if (!m) return;
+          var key = name === s.ding ? 'd' : keys[ki++];
+          var g = addField(name, m[0], m[1], m[2] * (name === s.ding ? 1 : 0.82), m[2], m[4] || 0, key);
+          if (m[3] === 'u') g.classList.add('under');
+        });
+        info.textContent = 'Ovansida: ' + [s.ding].concat(s.notes).map(pretty).join('  ') + '  |  Undersida: ' + bottom.map(pretty).join('  ');
+        if (desc) desc.textContent = s.mood || '';
+        renderChords(s);
+        return;
       }
       // Ding i mitten
       addField(s.ding, 200, 200, 44, 44, 0, 'd');
@@ -118,6 +173,7 @@
           addField(name, x, y, 17, 21, ang * 180 / Math.PI, keys[notes.length + i]);
         });
       }
+      renderChords(s);
       info.textContent = 'Ding ' + pretty(s.ding) + '  |  ' + notes.map(pretty).join('  ') + (bottom.length ? '  |  under: ' + bottom.map(pretty).join('  ') : '');
       if (desc) desc.textContent = s.mood || '';
     }
@@ -127,6 +183,15 @@
       if (e.target.tagName === 'SELECT') return;
       var k = e.key === ' ' ? 'd' : e.key.toLowerCase();
       if (keyMap[k]) keyMap[k](e);
+    });
+  });
+  // Knappar på sidan som spelar en ackordföljd i första spelaren: data-play="D3 F#3 A3 | E3 G#3 B3"
+  document.querySelectorAll('[data-play]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = document.querySelector('[data-handpan-player]'); if (!box || !box._strum) return;
+      var steps = btn.getAttribute('data-play').split('|').map(function (x) { return x.trim().split(/\s+/); });
+      steps.forEach(function (notes, i) { setTimeout(function () { box._strum(notes); }, i * 1500); });
+      if (steps.length > 1) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   });
 })();

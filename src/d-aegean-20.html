@@ -1,96 +1,106 @@
 ---
-title: D Aegean 20 (Ayasa) – toner, ackord och övningar
-h1: Spela på D Aegean 20
+title: D Aegean 20 – notkarta, ackord och ackordföljder
+h1: D Aegean 20: notkarta, ackord och följder
 crumb: D Aegean 20
-description: Guide till Ayasas D Aegean 20 handpan i ember steel: alla 20 toner (12 tonfält, Ding och 7 bottentoner), numrering, ackord i D-lydisk/A-dur/F#-moll, grooves, ackordföljder och övningar. Med spelbar virtuell kopia.
-keywords: D Aegean 20, Ayasa Aegean, Aegean handpan, Ayasa D Aegean 20 ember, lydisk handpan, handpan bottentoner, mutant handpan övningar, Aegean ackord
+description: Allt för D Aegean 20 (D-lydisk, 20 toner): exakt notkarta med ovan- och undersida, 16 ackord, 10 ackordföljder med drömska lydiska följder, grooves, arpeggion och övningar. Spela allt direkt i webbläsaren.
+keywords: D Aegean 20, Aegean handpan, D lydisk handpan, handpan ackord, Dmaj7 handpan, lydiska ackordföljder, handpan bottentoner, handpan notkarta, Ayasa Aegean
 scripts: assets/js/scales.js, assets/js/handpan-player.js
-lead: En guide för dig som har Ayasas D Aegean 20, ett stort instrument med 20 toner i ember steel. Grundkursen på sajten utgår från D Kurd, men all teknik fungerar likadant. Här är tonerna, numreringen och ackorden för just din skala.
+lead: Den här sidan är byggd för en enda skala: D Aegean 20, en utökad D-lydisk handpan med 13 toner på ovansidan och 7 på undersidan. Notkartan visar var varje ton sitter. Tryck på ett ackord för att se och höra det, eller spela en hel följd.
 ---
 <div class="player" data-handpan-player data-scale="d-aegean-20">
- <div class="player-controls">
-  <label>Skala <select class="scale-select" aria-label="Välj skala"></select></label>
-  <label>Stämning <select class="tune-select" aria-label="Referenston"><option value="440">A = 440 Hz</option><option value="432">A = 432 Hz</option></select></label>
+ <div class="player-controls" hidden>
+  <select class="scale-select" aria-label="Skala"></select>
+  <select class="tune-select" aria-label="Referenston"><option value="440">A = 440 Hz</option></select>
  </div>
- <svg class="pan-svg" viewBox="0 0 400 670" role="group" aria-label="Virtuell D Aegean 20"></svg>
+ <div class="side-bar" role="group" aria-label="Visa sida">
+  <button type="button" data-side="" aria-pressed="true">Båda sidor</button>
+  <button type="button" data-side="o" aria-pressed="false">Ovansida</button>
+  <button type="button" data-side="u" aria-pressed="false">Undersida</button>
+ </div>
+ <svg class="pan-svg" viewBox="-66 -66 532 532" role="group" aria-label="Notkarta för D Aegean 20"></svg>
+ <p class="legend"><i></i>ovansidan <i class="u"></i>undersidan (sitter under kanten)</p>
+ <p class="chord-notes" aria-live="polite"></p>
+ <div class="chord-bar" role="group" aria-label="Ackord"></div>
  <p class="scale-notes"></p>
- <p class="scale-notes scale-desc"></p>
- <p class="scale-notes">Ovansidan överst, undersidan nedanför. Layouten är schematisk: placeringen på just ditt instrument kan skilja, men tonerna är desamma.</p>
 </div>
 
-<h2 id="toner">Alla 20 toner</h2>
+<h2 id="notkarta">Notkartan</h2>
+<p>Kartan visar instrumentet ovanifrån. Tonerna <strong>innanför ringen</strong> sitter på ovansidan: Dingen D3 i mitten, sedan F#3 längst ned närmast dig och vidare uppåt i sicksack, med de högsta tonerna (F#5, G#5, A5) som små fält innanför ringen. Tonerna med <strong>streckad kant utanför ringen</strong> sitter på undersidan, ungefär under den plats de visas: B2 längst bort från dig, E3 nere till vänster, G#3 nere till höger och så vidare.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Var</th><th>Nr</th><th>Ton</th></tr></thead>
+<thead><tr><th>Sida</th><th>Toner (låg → hög)</th></tr></thead>
 <tbody>
-<tr><td>Ding (mitten)</td><td>D</td><td>D3</td></tr>
-<tr><td>Ovansida</td><td>1</td><td>F#3</td></tr>
-<tr><td>Ovansida</td><td>2</td><td>A3</td></tr>
-<tr><td>Ovansida</td><td>3</td><td>C#4</td></tr>
-<tr><td>Ovansida</td><td>4</td><td>D4</td></tr>
-<tr><td>Ovansida</td><td>5</td><td>F#4</td></tr>
-<tr><td>Ovansida</td><td>6</td><td>G#4</td></tr>
-<tr><td>Ovansida</td><td>7</td><td>A4</td></tr>
-<tr><td>Ovansida</td><td>8</td><td>C#5</td></tr>
-<tr><td>Ovansida</td><td>9</td><td>D5</td></tr>
-<tr><td>Ovansida</td><td>10</td><td>F#5</td></tr>
-<tr><td>Ovansida</td><td>11</td><td>G#5</td></tr>
-<tr><td>Ovansida</td><td>12</td><td>A5</td></tr>
-<tr><td>Undersida</td><td>U1</td><td>B2 (djupaste tonen)</td></tr>
-<tr><td>Undersida</td><td>U2</td><td>E3</td></tr>
-<tr><td>Undersida</td><td>U3</td><td>G#3</td></tr>
-<tr><td>Undersida</td><td>U4</td><td>B3</td></tr>
-<tr><td>Undersida</td><td>U5</td><td>E4</td></tr>
-<tr><td>Undersida</td><td>U6</td><td>B4</td></tr>
-<tr><td>Undersida</td><td>U7</td><td>E5</td></tr>
+<tr><td>Ovansida (13)</td><td>D3 · F#3 · A3 · C#4 · D4 · F#4 · G#4 · A4 · C#5 · D5 · F#5 · G#5 · A5</td></tr>
+<tr><td>Undersida (7)</td><td>B2 · E3 · G#3 · B3 · E4 · B4 · E5</td></tr>
 </tbody></table></div>
-<p>Tonerna är <strong>D E F# G# A B C#</strong>, alltså samma toner som <strong>A-dur</strong>, men med D som grundton (Ding). Det kallas <em>D-lydisk</em>. Den höjda fjärden (G#) ger den typiska ljusa, svävande "Aegean"-känslan. Ayasa beskriver den också som en utökad F#-mollskala, eftersom F#-moll använder samma toner.</p>
-<p class="callout"><strong>Hitta på ditt instrument:</strong> Ta fram en stämapp och spela varje tonfält. Skriv en liten lapp med numren 1–12 och U1–U7 enligt tabellen. Efter en vecka sitter det i fingrarna.</p>
+<p>Alla toner kommer från <strong>D-lydisk</strong> (D E F# G# A B C#), samma toner som A-dur men med D som grundton. Den höjda kvarten <strong>G#</strong> är det som ger den ljusa, svävande känslan. Du kan inte spela "fel" ton: alla 20 passar ihop.</p>
+<p class="callout"><strong>Tangentbord:</strong> på dator spelar <kbd>mellanslag</kbd> Dingen, <kbd>1</kbd>–<kbd>9</kbd> och <kbd>q</kbd> <kbd>w</kbd> <kbd>e</kbd> ovansidan och <kbd>r</kbd>–<kbd>p</kbd> undersidan.</p>
 
-<h2 id="ackord">Ackord du kan spela</h2>
+<h2 id="ackord">Ackordbibliotek (16 ackord)</h2>
+<p>Tryck ▶ för att höra ackordet som arpeggio och se tonerna lysa upp på kartan ovan. Alla ackord är kontrollerade mot de toner som faktiskt finns på instrumentet.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Ackord</th><th>Toner</th><th>Var på handpanen</th><th>Känsla</th></tr></thead>
+<thead><tr><th></th><th>Ackord</th><th>Toner</th><th>Var</th><th>Känsla</th></tr></thead>
 <tbody>
-<tr><td><strong>D</strong> (dur)</td><td>D F# A</td><td>D, 4, 5, 7, 9 · även 1, 2, 10, 12</td><td>Hemma, ljust</td></tr>
-<tr><td><strong>A</strong> (dur)</td><td>A C# E</td><td>2, 3, 7, 8 + U5 (E4) eller U7</td><td>Öppet, glatt</td></tr>
-<tr><td><strong>F#m</strong> (moll)</td><td>F# A C#</td><td>1, 2, 3, 5 · eller 5, 7, 8, 10</td><td>Vemodigt, varmt</td></tr>
-<tr><td><strong>E</strong> (dur)</td><td>E G# B</td><td>U2, U3, U4 + 6 (G#4) · U5, U6</td><td>Framåt, längtan</td></tr>
-<tr><td><strong>Bm</strong> (moll)</td><td>B D F#</td><td>U1/U4, 4, 5</td><td>Mjukt, drömskt</td></tr>
-<tr><td><strong>C#m</strong> (moll)</td><td>C# E G#</td><td>3, 6, 8 + U5</td><td>Mystiskt</td></tr>
+<tr><td><button class="play-btn" type="button" data-play="D3 F#3 A3 D4 F#4 A4" aria-label="Spela D">▶</button></td><td><strong>D</strong></td><td>D F# A</td><td>D3 + F#3 + A3 + D4 + F#4 + A4 <span class="u-tag">ovansidan</span></td><td>Hemma. Grundackordet, ljust och stabilt.</td></tr>
+<tr><td><button class="play-btn" type="button" data-play="D3 F#3 A3 C#4" aria-label="Spela Dmaj7">▶</button></td><td><strong>Dmaj7</strong></td><td>D F# A C#</td><td>D3 + F#3 + A3 + C#4 <span class="u-tag">ovansidan</span></td><td>Drömskt och mjukt, själva "Aegean-klangen".</td></tr>
+<tr><td><button class="play-btn" type="button" data-play="D3 F#3 A3 C#4 G#4" aria-label="Spela Dmaj7#11">▶</button></td><td><strong>Dmaj7#11</strong></td><td>D F# A C# G#</td><td>D3 + F#3 + A3 + C#4 + G#4 <span class="u-tag">ovansidan</span></td><td>Det mest lydiska ackordet: svävande, filmiskt.</td></tr>
+<tr><td><button class="play-btn" type="button" data-play="D3 F#3 A3 E4" aria-label="Spela Dadd9">▶</button></td><td><strong>Dadd9</strong></td><td>D F# A E</td><td>D3 + F#3 + A3 <span class="u-tag">ovansidan</span> · E4 <span class="u-tag">undersidan</span></td><td>Öppet och luftigt.</td></tr>
+<tr><td><button class="play-btn" type="button" data-play="E3 G#3 B3 E4" aria-label="Spela E">▶</button></td><td><strong>E</strong></td><td>E G# B</td><td>E3 + G#3 + B3 + E4 <span class="u-tag">undersidan</span></td><td>Lyfter och vill framåt. Typiskt lydiskt mot D.</td></tr>
+<tr><td><button class="play-btn" type="button" data-play="E3 G#3 B3 D4" aria-label="Spela E7">▶</button></td><td><strong>E7</strong></td><td>E G# B D</td><td>D4 <span class="u-tag">ovansidan</span> · E3 + G#3 + B3 <span class="u-tag">undersidan</span></td><td>Spänning som vill lösas upp till A.</td></tr>
+<tr><td><button class="play-btn" type="button" data-play="D3 E3 G#3 B3" aria-label="Spela E/D">▶</button></td><td><strong>E/D</strong></td><td>D + E G# B</td><td>D3 <span class="u-tag">ovansidan</span> · E3 + G#3 + B3 <span class="u-tag">undersidan</span></td><td>E-dur över D i basen, den klassiska lydiska färgen.</td></tr>
+<tr><td><button class="play-btn" type="button" data-play="F#3 A3 C#4 F#4" aria-label="Spela F#m">▶</button></td><td><strong>F#m</strong></td><td>F# A C#</td><td>F#3 + A3 + C#4 + F#4 <span class="u-tag">ovansidan</span></td><td>Vemodigt och varmt.</td></tr>
+<tr><td><button class="play-btn" type="button" data-play="F#3 A3 C#4 E4" aria-label="Spela F#m7">▶</button></td><td><strong>F#m7</strong></td><td>F# A C# E</td><td>F#3 + A3 + C#4 <span class="u-tag">ovansidan</span> · E4 <span class="u-tag">undersidan</span></td><td>Mjukt vemod, jazzigt.</td></tr>
+<tr><td><button class="play-btn" type="button" data-play="A3 C#4 E4 A4" aria-label="Spela A">▶</button></td><td><strong>A</strong></td><td>A C# E</td><td>A3 + C#4 + A4 <span class="u-tag">ovansidan</span> · E4 <span class="u-tag">undersidan</span></td><td>Glatt och öppet.</td></tr>
+<tr><td><button class="play-btn" type="button" data-play="A3 C#4 E4 G#4" aria-label="Spela Amaj7">▶</button></td><td><strong>Amaj7</strong></td><td>A C# E G#</td><td>A3 + C#4 + G#4 <span class="u-tag">ovansidan</span> · E4 <span class="u-tag">undersidan</span></td><td>Ljust, romantiskt.</td></tr>
+<tr><td><button class="play-btn" type="button" data-play="B2 D3 F#3 B3" aria-label="Spela Bm">▶</button></td><td><strong>Bm</strong></td><td>B D F#</td><td>D3 + F#3 <span class="u-tag">ovansidan</span> · B2 + B3 <span class="u-tag">undersidan</span></td><td>Melankoliskt, djupt med B2 i botten.</td></tr>
+<tr><td><button class="play-btn" type="button" data-play="B2 D3 F#3 A3" aria-label="Spela Bm7">▶</button></td><td><strong>Bm7</strong></td><td>B D F# A</td><td>D3 + F#3 + A3 <span class="u-tag">ovansidan</span> · B2 <span class="u-tag">undersidan</span></td><td>Varmt och längtande.</td></tr>
+<tr><td><button class="play-btn" type="button" data-play="C#4 E4 G#4 C#5" aria-label="Spela C#m">▶</button></td><td><strong>C#m</strong></td><td>C# E G#</td><td>C#4 + G#4 + C#5 <span class="u-tag">ovansidan</span> · E4 <span class="u-tag">undersidan</span></td><td>Mystiskt och högt.</td></tr>
+<tr><td><button class="play-btn" type="button" data-play="C#4 E4 G#4 B4" aria-label="Spela C#m7">▶</button></td><td><strong>C#m7</strong></td><td>C# E G# B</td><td>C#4 + G#4 <span class="u-tag">ovansidan</span> · E4 + B4 <span class="u-tag">undersidan</span></td><td>Glittrande och sorgset.</td></tr>
+<tr><td><button class="play-btn" type="button" data-play="G#3 B3 D4 F#4" aria-label="Spela G#ø (m7♭5)">▶</button></td><td><strong>G#ø (m7♭5)</strong></td><td>G# B D F#</td><td>D4 + F#4 <span class="u-tag">ovansidan</span> · G#3 + B3 <span class="u-tag">undersidan</span></td><td>Ovanligt och spänt, för filmmusikkänsla.</td></tr>
 </tbody></table></div>
 
-<h2 id="foljder">Ackordföljder som låter fint</h2>
-<h3>1. "Hemma i D" (D – A – Bm – A)</h3>
-<div class="pattern">D:  D t 4 5 7 5 4 t
-A:  2 t 3 7 8 7 3 t
-Bm: U4 t 4 5 9 5 4 t
-A:  2 t 3 7 8 - - -</div>
-<h3>2. Popföljden (A – E – F#m – D)</h3>
-<p>Samma ackordföljd som i hundratals poplåtar.</p>
-<div class="pattern">A:   2 3 7 8 | E: U2 U4 6 U5 | F#m: 1 2 3 5 | D: D 4 5 7</div>
-<h3>3. Vemodig loop (F#m – D – A – E)</h3>
-<div class="pattern">F#m: 1 t 3 5 | D: D t 5 7 | A: 2 t 7 8 | E: U2 t 6 U6</div>
-<h3>4. Lydisk svävning (D – E – D – E)</h3>
-<p>Växlingen mellan D och E är själva kärnan i det lydiska ljudet. Låt tonerna klinga ut länge, ember steel har lång sustain.</p>
-<div class="pattern">D: D - 5 - 7 - 9 - | E: U2 - 6 - U6 - 11 -</div>
+<h2 id="foljder">Tio ackordföljder</h2>
+<p>Spela varje ackord som ett långsamt arpeggio (en ton i taget, nedifrån och upp) och låt det klinga i ungefär fyra slag innan nästa. Knappen "Spela följden" visar och spelar hela följden på kartan.</p>
+<div class="prog"><h3>1. Den drömska lydiska följden (Dmaj7 – E – F#m7 – E)</h3><p>Kärnan i skalan. Växlingen mellan Dmaj7 och E är det som får det att sväva.</p><ol><li><strong>Dmaj7:</strong> D3 + F#3 + A3 + C#4 <span class="u-tag">ovansidan</span></li><li><strong>E:</strong> G#4 <span class="u-tag">ovansidan</span> · E3 + B3 <span class="u-tag">undersidan</span></li><li><strong>F#m7:</strong> F#3 + A3 + C#4 <span class="u-tag">ovansidan</span> · E4 <span class="u-tag">undersidan</span></li><li><strong>E:</strong> E3 + G#3 + B3 <span class="u-tag">undersidan</span></li></ol><button class="play-btn" type="button" data-play="D3 F#3 A3 C#4 | E3 B3 G#4 | F#3 A3 C#4 E4 | E3 G#3 B3">▶ Spela följden</button></div>
+<div class="prog"><h3>2. Den varma, melankoliska följden (Bm7 – A – Dmaj7 – E)</h3><p>Börjar djupt med B2 och landar i ljus.</p><ol><li><strong>Bm7:</strong> D3 + F#3 + A3 <span class="u-tag">ovansidan</span> · B2 <span class="u-tag">undersidan</span></li><li><strong>A:</strong> A3 + C#4 <span class="u-tag">ovansidan</span> · E4 <span class="u-tag">undersidan</span></li><li><strong>Dmaj7:</strong> D3 + F#3 + A3 + C#4 <span class="u-tag">ovansidan</span></li><li><strong>E:</strong> G#4 <span class="u-tag">ovansidan</span> · E3 + B3 <span class="u-tag">undersidan</span></li></ol><button class="play-btn" type="button" data-play="B2 D3 F#3 A3 | A3 C#4 E4 | D3 F#3 A3 C#4 | E3 B3 G#4">▶ Spela följden</button></div>
+<div class="prog"><h3>3. Den svävande följden (F#m – D – A – E)</h3><p>Samma ackord som många stora poplåtar, men med lydisk start.</p><ol><li><strong>F#m:</strong> F#3 + A3 + C#4 <span class="u-tag">ovansidan</span></li><li><strong>D:</strong> D3 + F#3 + A3 <span class="u-tag">ovansidan</span></li><li><strong>A:</strong> A3 + C#4 <span class="u-tag">ovansidan</span> · E4 <span class="u-tag">undersidan</span></li><li><strong>E:</strong> G#4 <span class="u-tag">ovansidan</span> · E3 + B3 <span class="u-tag">undersidan</span></li></ol><button class="play-btn" type="button" data-play="F#3 A3 C#4 | D3 F#3 A3 | A3 C#4 E4 | E3 B3 G#4">▶ Spela följden</button></div>
+<div class="prog"><h3>4. Lydisk vaggvisa (D – E/D – D – E/D)</h3><p>Dingen ligger kvar i basen medan E-dur glider ovanpå. Spela långsamt.</p><ol><li><strong>D:</strong> D3 + F#3 + A3 <span class="u-tag">ovansidan</span></li><li><strong>E/D:</strong> D3 <span class="u-tag">ovansidan</span> · E3 + G#3 + B3 <span class="u-tag">undersidan</span></li><li><strong>D:</strong> D3 + F#3 + A3 + D4 <span class="u-tag">ovansidan</span></li><li><strong>E/D:</strong> D3 + G#4 <span class="u-tag">ovansidan</span> · E4 + B4 <span class="u-tag">undersidan</span></li></ol><button class="play-btn" type="button" data-play="D3 F#3 A3 | D3 E3 G#3 B3 | D3 F#3 A3 D4 | D3 E4 G#4 B4">▶ Spela följden</button></div>
+<div class="prog"><h3>5. Filmmusik (Dmaj7#11 – Bm7 – F#m7 – E)</h3><p>Stor, öppen och filmisk. Låt varje ackord klinga ut helt.</p><ol><li><strong>Dmaj7#11:</strong> D3 + F#3 + A3 + C#4 + G#4 <span class="u-tag">ovansidan</span></li><li><strong>Bm7:</strong> D3 + F#3 + A3 <span class="u-tag">ovansidan</span> · B2 <span class="u-tag">undersidan</span></li><li><strong>F#m7:</strong> F#3 + A3 + C#4 <span class="u-tag">ovansidan</span> · E4 <span class="u-tag">undersidan</span></li><li><strong>E:</strong> E3 + G#3 + B3 + E4 <span class="u-tag">undersidan</span></li></ol><button class="play-btn" type="button" data-play="D3 F#3 A3 C#4 G#4 | B2 D3 F#3 A3 | F#3 A3 C#4 E4 | E3 G#3 B3 E4">▶ Spela följden</button></div>
+<div class="prog"><h3>6. Popföljden (A – E – F#m – D)</h3><p>Världens vanligaste ackordföljd. Allt du spelar ovanpå låter som en låt.</p><ol><li><strong>A:</strong> A3 + C#4 <span class="u-tag">ovansidan</span> · E4 <span class="u-tag">undersidan</span></li><li><strong>E:</strong> E3 + G#3 + B3 <span class="u-tag">undersidan</span></li><li><strong>F#m:</strong> F#3 + A3 + C#4 <span class="u-tag">ovansidan</span></li><li><strong>D:</strong> D3 + F#3 + A3 <span class="u-tag">ovansidan</span></li></ol><button class="play-btn" type="button" data-play="A3 C#4 E4 | E3 G#3 B3 | F#3 A3 C#4 | D3 F#3 A3">▶ Spela följden</button></div>
+<div class="prog"><h3>7. Jazzig ljus (Amaj7 – Dmaj7 – C#m7 – F#m7)</h3><p>Mjuka sjundeackord. Spela som långsamma arpeggion.</p><ol><li><strong>Amaj7:</strong> A3 + C#4 + G#4 <span class="u-tag">ovansidan</span> · E4 <span class="u-tag">undersidan</span></li><li><strong>Dmaj7:</strong> D3 + F#3 + A3 + C#4 <span class="u-tag">ovansidan</span></li><li><strong>C#m7:</strong> C#4 + G#4 <span class="u-tag">ovansidan</span> · E4 + B4 <span class="u-tag">undersidan</span></li><li><strong>F#m7:</strong> F#3 + A3 + C#4 <span class="u-tag">ovansidan</span> · E4 <span class="u-tag">undersidan</span></li></ol><button class="play-btn" type="button" data-play="A3 C#4 E4 G#4 | D3 F#3 A3 C#4 | C#4 E4 G#4 B4 | F#3 A3 C#4 E4">▶ Spela följden</button></div>
+<div class="prog"><h3>8. Mörk och mystisk (Bm – C#m – D – E)</h3><p>Klättrar steg för steg uppåt, bygger spänning.</p><ol><li><strong>Bm:</strong> D3 + F#3 <span class="u-tag">ovansidan</span> · B2 + B3 <span class="u-tag">undersidan</span></li><li><strong>C#m:</strong> C#4 + G#4 <span class="u-tag">ovansidan</span> · E4 <span class="u-tag">undersidan</span></li><li><strong>D:</strong> D3 + F#3 + A3 <span class="u-tag">ovansidan</span></li><li><strong>E:</strong> E3 + G#3 + B3 <span class="u-tag">undersidan</span></li></ol><button class="play-btn" type="button" data-play="B2 D3 F#3 B3 | C#4 E4 G#4 | D3 F#3 A3 | E3 G#3 B3">▶ Spela följden</button></div>
+<div class="prog"><h3>9. Längtan (F#m – Bm – E7 – A)</h3><p>Klassisk kadens i moll som löser upp sig i A-dur.</p><ol><li><strong>F#m:</strong> F#3 + A3 + C#4 <span class="u-tag">ovansidan</span></li><li><strong>Bm:</strong> D3 + F#3 <span class="u-tag">ovansidan</span> · B2 <span class="u-tag">undersidan</span></li><li><strong>E7:</strong> D4 <span class="u-tag">ovansidan</span> · E3 + G#3 + B3 <span class="u-tag">undersidan</span></li><li><strong>A:</strong> A3 + C#4 + A4 <span class="u-tag">ovansidan</span> · E4 <span class="u-tag">undersidan</span></li></ol><button class="play-btn" type="button" data-play="F#3 A3 C#4 | B2 D3 F#3 | E3 G#3 B3 D4 | A3 C#4 E4 A4">▶ Spela följden</button></div>
+<div class="prog"><h3>10. Ljusets återkomst (G#ø – C#m – F#m – Dmaj7#11)</h3><p>Ovanlig och vacker följd som slutar i det mest lydiska ackordet.</p><ol><li><strong>G#ø:</strong> D4 + F#4 <span class="u-tag">ovansidan</span> · G#3 + B3 <span class="u-tag">undersidan</span></li><li><strong>C#m:</strong> C#4 + G#4 <span class="u-tag">ovansidan</span> · E4 <span class="u-tag">undersidan</span></li><li><strong>F#m:</strong> F#3 + A3 + C#4 <span class="u-tag">ovansidan</span></li><li><strong>Dmaj7#11:</strong> D3 + F#3 + A3 + C#4 + G#4 <span class="u-tag">ovansidan</span></li></ol><button class="play-btn" type="button" data-play="G#3 B3 D4 F#4 | C#4 E4 G#4 | F#3 A3 C#4 | D3 F#3 A3 C#4 G#4">▶ Spela följden</button></div>
 
-<h2 id="grooves">Grooves anpassade för D Aegean 20</h2>
-<div class="pattern">Grundgroove:  D t 4 t D t 5 t
-Pendel:       D t 4 t 7 t 4 t | D t 5 t 9 t 5 t
-Med bas:      U1 t 4 t D t 5 t | U2 t 6 t D t 7 t
-6/8-vaggan:   D t t 5 t t | D t t 7 t t</div>
-
-<h2 id="tips">Tips för en stor handpan med bottentoner</h2>
+<h2 id="arpeggion">Så spelar du ackorden</h2>
 <ul>
-<li><strong>Börja med ovansidan.</strong> Lär dig Ding och 1–12 ordentligt först, och ta in bottentonerna när grunderna sitter.</li>
-<li><strong>Bottentoner</strong> spelas med fingertopparna underifrån, ofta med instrumentet lutat mot dig i knät eller på ett stativ. Ett stativ gör det mycket lättare att nå undersidan.</li>
-<li><strong>B2</strong> (U1) är en riktig basdominant. Använd den som "golv" i början av en fras, inte för ofta.</li>
-<li><strong>Ember steel</strong> har lång sustain. Spela lugnare och låt tonerna gå in i varandra, eller dämpa med handflatan när det blir för mycket klang.</li>
-<li><strong>Skötsel:</strong> ember steel är rostfritt och tåligt, torka av efter spel och olja in ungefär en gång i månaden (se <a href="skotsel.html">skötsel</a>).</li>
-<li><strong>Kurser:</strong> det finns inga kurser för just Aegean 20, men all teknik i <a href="lar-dig-spela.html">grundkursen</a> och i kurserna på <a href="kurser.html">kurssidan</a> fungerar. Använd tabellen ovan för att "översätta" övningarna.</li>
+<li><strong>Arpeggio upp:</strong> lägsta tonen först (ofta en bottenton med tummen), sedan ovansidan med fingrarna.</li>
+<li><strong>Bas + ackord:</strong> slå en bottenton (B2, E3) med tummen på slag 1, spela de andra tonerna på slag 2–4.</li>
+<li><strong>Dubbelslag:</strong> två toner samtidigt, en per hand, t.ex. D3 + C#4 för Dmaj7-känsla.</li>
+<li><strong>Låt klinga:</strong> ember steel har lång sustain. Dämpa med handflatan om ackorden går in i varandra för mycket.</li>
 </ul>
 
-<h2 id="kallor">Källor</h2>
+<h2 id="grooves">Grooves för D Aegean</h2>
+<p>Notation: <code>D</code> = Ding (D3), tonnamn = tonfält, <code>t</code> = ghost note, <code>-</code> = paus. Varje tecken är en åttondel.</p>
+<div class="pattern">Grundgroove:    D  t  D4 t  D  t  F#4 t
+Lydisk pendel:  D  t  F#4 t  A4 t  G#4 t
+Med bas:        B2 t  D4 t  D  t  F#4 t  | E3 t  G#4 t  D  t  B3 t
+6/8-vaggan:     D  t  t  A3 t  t  | D  t  t  C#4 t  t
+Melodisk:       D  F#3 A3 C#4 | D  A3 C#4 G#4 | D  F#4 A4 C#5 | D  G#4 F#4 -</div>
+
+<h2 id="ovningar">Övningar steg för steg</h2>
+<ol>
+<li><strong>Vecka 1:</strong> lär dig ovansidan. Spela D3 och sedan alla tonfält i ordning upp och ned med växelhand.</li>
+<li><strong>Vecka 2:</strong> hitta undersidan. Spela B2, E3, G#3 och B3 med tummarna medan fingrarna vilar på ovansidan. Ett stativ gör det mycket lättare.</li>
+<li><strong>Vecka 3:</strong> ackorden D, E och F#m som arpeggion. Använd knapparna ovan för att se var tonerna sitter.</li>
+<li><strong>Vecka 4:</strong> den drömska följden (nr 1) med grundgroove mellan ackorden.</li>
+<li><strong>Vecka 5:</strong> fråga och svar: spela en fras på ovansidan, svara med en bottenton.</li>
+<li><strong>Vecka 6:</strong> improvisera fritt över följd 4 (lydisk vaggvisa). Håll D3 som puls och låt höger hand vandra.</li>
+</ol>
+
+<h2 id="tips">Tips för instrumentet</h2>
 <ul>
-<li><a href="https://ayasainstruments.com/products/d-aegean-20-ember-steel" rel="noopener">Ayasa: D Aegean 20 Ember Steel</a></li>
-<li><a href="https://yataoshop.com/collections/ayasa/products/ayasa-d-aegean-20" rel="noopener">Yatao: Ayasa D Aegean 20</a> (tonlista)</li>
+<li><strong>B2</strong> är den djupaste tonen och sitter längst bort på undersidan. Använd den som golv i början av en fras.</li>
+<li><strong>De högsta tonerna</strong> (F#5, G#5, A5) är små och sitter nära Dingen. Spela dem med en lätt fingertopp.</li>
+<li><strong>Skötsel:</strong> ember steel är rostfritt och tåligt. Torka av efter spel och olja in någon gång i månaden (se <a href="skotsel.html">skötsel</a>).</li>
+<li>All teknik i <a href="lar-dig-spela.html">grundkursen</a> fungerar på det här instrumentet.</li>
 </ul>
