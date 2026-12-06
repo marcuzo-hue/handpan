@@ -371,3 +371,34 @@ details[open] summary { margin-bottom: 8px; }
 .card .links a { padding: 5px 11px; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .86rem; background: var(--bg); }
 .card .links a:hover { border-color: var(--accent); }
 .ova-pos { font: 600 1rem var(--font); color: var(--teal); vertical-align: middle; }
+
+/* ---- Ackordsidan ---- */
+.ova-links { margin: 6px 2px 0; font-size: .92rem; font-weight: 600; }
+.ack-now { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; }
+.ack-name { font: 700 1.9rem/1.1 var(--serif); color: var(--accent-strong); }
+.ack-sub { display: block; font: 500 .9rem var(--font); color: var(--muted); margin-top: 2px; }
+.ack-now .ova-btn { min-height: 44px; padding: 0 16px; flex: none; }
+.ack-detail { margin: 12px 0 6px; }
+.ack-feel { color: var(--muted); }
+.ack-lbl { font-weight: 600; margin: 10px 0 4px; }
+.piano-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; }
+.piano { display: block; min-width: 560px; width: 100%; }
+.pk.white rect { fill: #fbf8f2; stroke: #8a7a66; stroke-width: 1; }
+.pk.black rect { fill: #2a241d; }
+.pk text { font: 600 9px var(--font); fill: #8a7a66; pointer-events: none; }
+.pk.black text { fill: #cdbfa9; font-size: 7.5px; display: none; }
+.pk .dot { fill: #c98a4b; }
+.pk.on.white rect { fill: #f2b36b; }
+.pk.on.black rect { fill: #d9893e; }
+.pk.on text { fill: #1d1208; font-weight: 700; }
+.pk.on.black text { display: inline; fill: #fff; }
+.pk.has { cursor: pointer; }
+.ack-group h3 { margin: 18px 0 8px; }
+.ack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.ack-chip { text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font: inherit; }
+.ack-chip b { display: block; font-size: 1.05rem; }
+.ack-chip span { display: block; font-size: .82rem; color: var(--muted); }
+.ack-chip[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.ack-grid.tones { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+.ack-chip.tone.u { border: 1.5px dashed #c98a4b; }
+@media (max-width: 699px) and (orientation: portrait) { .ack-name { font-size: 1.5rem; } .ack-grid { grid-template-columns: 1fr 1fr; } .ack-grid.tones { grid-template-columns: repeat(4, 1fr); } }

@@ -19,7 +19,8 @@ TODAY = datetime.date.today().isoformat()
 
 NAV = [
     ("aegean-kurs", "Kurs"),
-    ("ova", "Öva ackord"),
+    ("ova", "Öva"),
+    ("ackord", "Ackord"),
     ("vad-ar-en-handpan", "Instrumentet"),
     ("historia", "Historia"),
     ("skalor", "Skalor"),
@@ -33,7 +34,7 @@ NAV = [
     ("ordlista", "Ordlista"),
 ]
 FOOTER = [
-    ("Lär dig", [("lar-dig-spela", "Grundkurs i 10 lektioner"), ("ovningar", "Övningar & grooves"), ("kurser", "Onlinekurser"), ("youtube", "YouTube-kanaler"), ("skalor", "Skalor & spela i webbläsaren"), ("aegean-kurs", "Kurs: D Aegean 20"), ("d-aegean-20", "Guide: D Aegean 20"), ("ova", "Övningsläge: D Aegean 20")]),
+    ("Lär dig", [("lar-dig-spela", "Grundkurs i 10 lektioner"), ("ovningar", "Övningar & grooves"), ("kurser", "Onlinekurser"), ("youtube", "YouTube-kanaler"), ("skalor", "Skalor & spela i webbläsaren"), ("aegean-kurs", "Kurs: D Aegean 20"), ("d-aegean-20", "Guide: D Aegean 20"), ("ova", "Övningsläge: D Aegean 20"), ("ackord", "Alla ackord och toner")]),
     ("Fördjupning", [("vad-ar-en-handpan", "Så fungerar en handpan"), ("historia", "Historia: från Hang till handpan"), ("artister", "Artister"), ("ordlista", "Ordlista A–Ö")]),
     ("Köpa & äga", [("kopguide", "Köpguide"), ("tillverkare", "Tillverkare"), ("skotsel", "Skötsel & rostskydd"), ("gemenskap", "Gemenskap, appar & festivaler"), ("inspelning", "Spela in & uppträda"), ("fragor-och-svar", "Vanliga frågor")]),
 ]
