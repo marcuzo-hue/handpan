@@ -23,7 +23,7 @@ def ch(name, root, q, notes, feel, bass=None):
     CHORDS[name] = {"notes": notes, "feel": feel}
 
 ch("D", "D", "", ["D3", "F#3", "A3", "D4"], "Hemma. Ljust och stabilt.")
-ch("D hög", "D", "", ["D4", "F#4", "A4", "D5"], "Samma D-dur, ett steg upp. Bara ovansidan.")
+ch("D hög", "D", "", ["D4", "F#4", "A4", "D5"], "Samma D-dur som vanligt, men en oktav högre (D4, F#4, A4, D5). Bara ovansidan.")
 ch("D topp", "D", "", ["D5", "F#5", "A5"], "De minsta fälten nära Dingen. Glittrar.")
 ch("Dmaj7", "D", "maj7", ["D3", "F#3", "A3", "C#4"], "Drömskt och mjukt, själva Aegean-klangen.")
 ch("Dmaj7 hög", "D", "maj7", ["D4", "F#4", "A4", "C#5"], "Dmaj7 i ljust läge, bara ovansidan.")
@@ -97,7 +97,7 @@ for _, t, cs, _, _ in PROGS:
 data = {"chords": CHORDS, "progs": [{"level": l, "title": t, "chords": cs, "mood": m, "tip": tip} for l, t, cs, m, tip in PROGS]}
 (ROOT / "assets/js/ova-data.js").write_text("window.OVA_DATA = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
 
-lst = "\n".join(f'<li><strong>{t}</strong> ({l.lower()}): {" – ".join(cs)}</li>' for l, t, cs, _, _ in PROGS)
+lst = "\n".join(f'<li><strong>{t}</strong> ({l.lower()}): {" – ".join(c.replace(" hög", " (högt)").replace(" topp", " (högst)") for c in cs)}</li>' for l, t, cs, _, _ in PROGS)
 page = f"""---
 title: Övningsläge D Aegean 20 – ackordföljder steg för steg
 h1: Övningsläge: ackordföljder för D Aegean 20
@@ -144,6 +144,7 @@ scripts: assets/js/scales.js, assets/js/handpan-player.js, assets/js/ova-data.js
    <li>Tryck <strong>▶ Spela</strong> för att höra ackordet, och <strong>▶▶</strong> för nästa ackord.</li>
    <li><strong>Ton för ton</strong>: varje tryck på ▶▶ går fram en ton i taget. Bra när du lär dig var tonerna sitter.</li>
    <li><strong>Spela hela följden</strong> loopar följden i valt tempo. Spela med och sänk tempot om det går för fort. Skärmen hålls tänd medan den spelar.</li>
+   <li><strong>(högt)</strong> efter ett ackord betyder samma ackord spelat med de högre tonerna. D och D (högt) låter likadant fast i olika läge, och visas därför på olika ställen på kartan.</li>
    <li>V = vänster hand, H = höger hand. Det är ett förslag efter var fältet sitter, gör det som känns bekvämt.</li>
   </ol>
   <p>Ny på instrumentet? Börja med <a href="aegean-kurs.html">kursen</a>. Mer om skalan, alla ackord och grooves: <a href="d-aegean-20.html">guiden till D Aegean 20</a>.</p>

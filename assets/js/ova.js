@@ -51,6 +51,7 @@
     var o = document.createElement('option'); o.value = i; o.textContent = (i + 1) + '. ' + p.title; groups[p.level].appendChild(o);
   });
 
+  function disp(n) { return n.replace(/ hög$/, ' (högt)').replace(/ topp$/, ' (högst)'); }
   function prog() { return D.progs[st.p]; }
   function chordName() { return prog().chords[st.c]; }
   function chord() { return D.chords[chordName()]; }
@@ -61,12 +62,12 @@
     $('ova-level').textContent = p.level;
     $('ova-mood').textContent = p.mood;
     $('ova-tip').innerHTML = '<strong>Tips:</strong> ' + p.tip;
-    $('ova-chord').textContent = name.replace(/ (hög|topp)$/, '');
-    $('ova-stepno').textContent = 'Ackord ' + (st.c + 1) + ' av ' + p.chords.length + (/ (hög|topp)$/.test(name) ? ' · högt läge' : '');
+    $('ova-chord').innerHTML = disp(name).replace(/ (\(.*\))$/, ' <small class="ova-pos">$1</small>');
+    $('ova-stepno').textContent = 'Ackord ' + (st.c + 1) + ' av ' + p.chords.length;
     $('ova-feel').textContent = c.feel;
     var chips = $('ova-chips'); chips.innerHTML = '';
     p.chords.forEach(function (n, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = n.replace(/ (hög|topp)$/, '');
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = disp(n);
       b.setAttribute('aria-pressed', i === st.c ? 'true' : 'false');
       b.addEventListener('click', function () { stopAuto(); st.c = i; st.n = st.noteMode ? 0 : -1; render(); strum(); });
       chips.appendChild(b);
