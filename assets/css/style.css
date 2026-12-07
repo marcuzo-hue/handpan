@@ -402,3 +402,5 @@ details[open] summary { margin-bottom: 8px; }
 .ack-grid.tones { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
 .ack-chip.tone.u { border: 1.5px dashed #c98a4b; }
 @media (max-width: 699px) and (orientation: portrait) { .ack-name { font-size: 1.5rem; } .ack-grid { grid-template-columns: 1fr 1fr; } .ack-grid.tones { grid-template-columns: repeat(4, 1fr); } }
+.ova-style { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 500 .95rem var(--font); }
+.ova-pat { margin: 0 0 10px; }

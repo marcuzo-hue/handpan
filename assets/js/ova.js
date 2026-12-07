@@ -52,6 +52,31 @@
   });
 
   function disp(n) { return n.replace(/ hög$/, ' (högt)').replace(/ topp$/, ' (högst)'); }
+  var styleSel = document.getElementById('ova-style');
+  try { if (localStorage.getItem('ova-style')) styleSel.value = localStorage.getItem('ova-style'); } catch (e) {}
+  function ghost() { AU.strike(AU.freq('D5', 440), 0.05); }
+  // Spelsätt i Malte Marten-stil: åtta åttondelar per ackord, t = lätt knack
+  function pattern(c) {
+    var n = c.notes, b = n[0], u = n.slice(1), x = function (i) { return u[i % u.length]; };
+    switch (styleSel.value) {
+      case 'trance': return [b, x(0), 't', x(1), b, 't', x(2), x(0)];
+      case '332': return [b, 't', 't', x(1), 't', 't', x(2), 't'];
+      case 'half': return [b, 't', 't', 't', x(1), 't', x(0), 't'];
+      case 'ping': return [b, x(2), b, x(1), b, x(0), b, x(1)];
+    }
+    return null;
+  }
+  function drawPat(c, on) {
+    var box = document.getElementById('ova-pat'), pt = st.noteMode ? null : pattern(c);
+    box.hidden = !pt; if (!pt) return;
+    box.innerHTML = '';
+    pt.forEach(function (t, i) {
+      var e = document.createElement('span'); e.className = 'tok ' + (t === 't' ? 'gh' : 'n') + (t !== 't' && isUnder(t) ? ' u' : '') + (i === on ? ' on' : '');
+      e.innerHTML = '<b>' + (t === 't' ? 't' : pretty(t)) + '</b><i>' + (t === 't' ? '&nbsp;' : hand(t).replace('V eller H', 'V/H')) + '</i>';
+      box.appendChild(e);
+    });
+  }
+  styleSel.addEventListener('change', function () { try { localStorage.setItem('ova-style', styleSel.value); } catch (e) {} if (st.auto) { clearTimers(); runChord(); } else render(); });
   function prog() { return D.progs[st.p]; }
   function chordName() { return prog().chords[st.c]; }
   function chord() { return D.chords[chordName()]; }
@@ -90,6 +115,7 @@
       li.addEventListener('click', function () { play(n); });
       ol.appendChild(li);
     });
+    drawPat(c, -1);
     $('ova-mode').setAttribute('aria-pressed', st.noteMode ? 'true' : 'false');
     $('ova-auto').setAttribute('aria-pressed', st.auto ? 'true' : 'false');
     $('ova-auto').textContent = st.auto ? '⏸ Stoppa' : '⟳ Spela hela följden';
@@ -102,6 +128,8 @@
   function strum() {
     var c = chord(), gap = Math.min(220, 30000 / bpm.value);
     if (st.noteMode) { play(c.notes[Math.max(0, st.n)]); return; }
+    var pt = pattern(c);
+    if (pt) { pt.forEach(function (t, i) { setTimeout(function () { drawPat(c, i); if (t === 't') ghost(); else play(t); }, i * 30000 / bpm.value); }); return; }
     c.notes.forEach(function (n, i) { setTimeout(function () { play(n); }, i * gap); });
   }
   function step(dir) {
@@ -127,10 +155,12 @@
     var beat = 60000 / bpm.value, c = chord();
     render();
     for (var b = 0; b < 4; b++) (function (b) { st.timers.push(setTimeout(function () { beatDots(b); }, b * beat)); })(b);
-    c.notes.forEach(function (n, i) {
+    var pt = st.noteMode ? null : pattern(c);
+    (pt || c.notes).forEach(function (n, i) {
       st.timers.push(setTimeout(function () {
         if (st.noteMode) { st.n = i; render(); }
-        play(n);
+        if (pt) drawPat(c, i);
+        if (n === 't') ghost(); else play(n);
       }, i * beat / 2));
     });
     st.timers.push(setTimeout(function () { st.timers = []; st.c = (st.c + 1) % prog().chords.length; runChord(); }, 4 * beat));

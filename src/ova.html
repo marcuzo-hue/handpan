@@ -34,6 +34,14 @@ scripts: assets/js/scales.js, assets/js/handpan-player.js, assets/js/ova-data.js
   <button type="button" class="ova-btn" data-act="auto" id="ova-auto" aria-pressed="false">⟳ Spela hela följden</button>
   <button type="button" class="ova-btn" data-act="mode" id="ova-mode" aria-pressed="false">Ton för ton</button>
  </div>
+ <label class="ova-tempo">Spelsätt <select id="ova-style" class="ova-style">
+  <option value="arp">Arpeggio (en ton i taget)</option>
+  <option value="trance">Trance hand till hand (Malte Marten-stil)</option>
+  <option value="332">3-3-2-rytm (Malte Marten-stil)</option>
+  <option value="half">Halvtempo (Malte Marten-stil)</option>
+  <option value="ping">Pingpong (Malte Marten-stil)</option>
+ </select></label>
+ <div class="ktoks ova-pat" id="ova-pat" hidden></div>
  <label class="ova-tempo">Tempo <input type="range" id="ova-bpm" min="30" max="120" step="5" value="60"> <output id="ova-bpmv">60</output> bpm</label>
  <p class="ova-tip" id="ova-tip"></p>
  <details class="ova-help">
