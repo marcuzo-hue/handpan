@@ -115,6 +115,19 @@ lesson("groove-ackord", "Groove och ackord tillsammans",
  ["Tappar ghost notes vid ackordbyte. Håll rytmen även när händerna flyttar."],
  "Du kan spela den drömska följden med groove i två minuter.")
 
+lesson("trance-flow", "Trance och flow i Malte Martens anda",
+ "Spela flytande hand-till-hand-grooves av den typ som Malte Marten är känd för.",
+ "<p>Malte Marten spelar oftast på Ayasa-instrument i ember steel, samma tillverkare och material som din handpan. Han har även varit med och tagit fram en utökad durskala hos Ayasa. Vi har inte hittat någon källa som visar exakt vilket mönster han spelar på just Aegean, och hans egna lektioner är betalkurser. Därför har vi skrivit egna mönster <strong>i hans stil</strong>, anpassade till din skala. De bygger på idéer som han själv lyfter fram i sina kurser: <em>trance-groove</em>, <em>hand till hand</em>, <em>3-3-2</em>, <em>halvtempo</em>, <em>pingpong</em> och lugna, meditativa mönster.</p><p><strong>Hand till hand</strong> betyder att händerna turas om hela tiden, V H V H, utan uppehåll. Mönstren är byggda så att varje ton ligger på den sida där handen redan är. Börja långsamt med ⟳ Öva och låt rörelsen bli jämn innan du ökar tempot. Vill du lära dig hans egna mönster finns hans kurser hos Malte Marten Method och Master the Handpan.</p>",
+ [("Trance-puls hand till hand", "Händerna turas om hela tiden. Vänster tar Dingen och A3, höger tar F#3, C#4 och F#4. Knacken (t) fyller luckorna.", "D F#3 t C#4 D t A3 F#4", 70, "V H V H V H V H"),
+  ("3-3-2", "Betoning på slag 1, 4 och 7 av åtta: en rytm som rullar framåt. Spela de betonade tonerna tydligt och knacken mjukt.", "D t t A4 t t G#4 t | D t t C#4 t t A3 t", 75, "V H V H V H V H V H V H V H V H"),
+  ("Halvtempo", "Samma puls men hälften så många toner. Ger luft och ett tungt, lugnt sväng.", "D t t t F#4 t t t | D t A3 t F#4 t t t", 75, "V H V H H V H V V H V H H V H V"),
+  ("Pingpong", "Dingen mot en ton som vandrar nedåt. Vänster håller Dingen, höger går längs fälten.", "D A4 D F#4 D C#4 D F#3", 80, "V H V H V H V H"),
+  ("Drömsk arpeggio över bas", "Börja på B2 under, klättra sedan upp genom Dmaj7#11-färgen. Låt allt klinga.", "B2 _ F#3 A3 C#4 G#4 A4 _ | E3 _ G#3 B3 E4 G#4 C#5 _", 70, None),
+  ("Meditativt mönster", "Tre toner som återkommer, med små förändringar. Spela mjukt och andas med rytmen.", "D _ A3 _ C#4 _ _ _ | D _ A3 _ E4 _ _ _ | D _ F#3 _ C#4 _ G#4 _ | D _ _ _ _ _ _ _", 60, None),
+  ("Lägg ihop: groove plus melodi", "Trance-pulsen med en meloditon på slutet av varje takt. När det sitter kan du byta meloditonerna fritt.", "D F#3 t C#4 D t A3 F#4 | D F#3 t C#4 D t G#4 A4 | D F#3 t C#4 D t A3 C#5 | D F#3 t C#4 D t D4 F#4", 70, "V H V H V H V H V H V H V H V H V H V H V H V V V H V H V H V H")],
+ ["Tappar takten när händerna byter sida. Spela långsammare tills rörelsen är jämn.", "Spelar knacken lika hårt som tonerna. Knacken ska bara höras svagt."],
+ "Du kan spela trance-pulsen i två minuter och lägga en egen melodi ovanpå.")
+
 lesson("skapa", "Improvisera och skapa",
  "Spela fritt och bygga ett eget stycke.",
  "<p>Det fina med din skala: <strong>alla 20 toner passar ihop</strong>. Det finns inga fel toner, bara olika färger. Improvisation handlar om att <em>begränsa sig</em> och lyssna.</p><ol><li><strong>Tre toner:</strong> improvisera i två minuter med bara Ding, F#4 och A4.</li><li><strong>Fråga och svar:</strong> spela en kort fras på ovansidan, svara med en bottenton.</li><li><strong>Eko:</strong> spela en fras på fyra slag, upprepa den exakt, ändra sista tonen.</li><li><strong>Form A–B–A:</strong> A är ett groove du kan, B är en ackordföljd från Övningsläget, sedan tillbaka till A. Nu har du ett stycke!</li><li><strong>Berättelse:</strong> välj en känsla (gryning, havet, regn) och gestalta den i en minut.</li></ol><p>Spela in dig själv med telefonen en gång i veckan. Du kommer att höra framstegen.</p>",
@@ -154,7 +167,7 @@ page = f"""---
 title: Kurs för D Aegean 20 – från första slaget till ackordföljder
 h1: Kurs: spela D Aegean 20 steg för steg
 crumb: Kurs D Aegean 20
-description: Gratis steg-för-steg-kurs för handpan i D Aegean 20 (D-lydisk, 20 toner): {len(L)} lektioner från första slaget till grooves, ackordföljder, melodier och improvisation. Interaktiv notkarta som visar ton, hand och ordning. Fungerar på mobil och iPad.
+description: Gratis steg-för-steg-kurs för handpan i D Aegean 20 (D-lydisk, 20 toner): {len(L)} lektioner från första slaget till grooves, trance-grooves, ackordföljder, melodier och improvisation. Interaktiv notkarta som visar ton, hand och ordning. Fungerar på mobil och iPad.
 keywords: D Aegean 20 kurs, handpan kurs, handpan nybörjare, lära sig handpan, Aegean handpan, handpan lektioner, handpan melodier, handpan ackord, handpan bottentoner, handpan på iPad
 layout: raw
 scripts: assets/js/scales.js, assets/js/handpan-player.js, assets/js/aegean-map.js, assets/js/kurs.js
