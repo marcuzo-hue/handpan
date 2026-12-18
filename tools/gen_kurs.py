@@ -128,6 +128,20 @@ lesson("trance-flow", "Trance och flow i Malte Martens anda",
  ["Tappar takten när händerna byter sida. Spela långsammare tills rörelsen är jämn.", "Spelar knacken lika hårt som tonerna. Knacken ska bara höras svagt."],
  "Du kan spela trance-pulsen i två minuter och lägga en egen melodi ovanpå.")
 
+lesson("fler-grooves", "Fler grooves i Malte Martens anda",
+ "Bygga ett större förråd av flytande mönster: zigzag, vågor, polyrytm, synkoper, basgrooves och höga glitter.",
+ "<p>Fler egna mönster <strong>i Malte Martens stil</strong>, skrivna för din D Aegean 20. Det är inte hans exakta mönster, de finns i hans betalkurser. Ta ett mönster i taget, spela det med ⟳ Öva tills det sitter och byt sedan fritt mellan dem. Då får du många olika stämningar ur samma ackord.</p><p><strong>Tips:</strong> välj samma spelsätt i <a href=\"ova.html\">Övningsläget</a>, under Spelsätt. Då spelas mönstret på alla 31 ackordföljder.</p>",
+ [("Zigzag", "Två steg upp, ett tillbaka. Händerna växlar av sig själva tack vare sicksacken.", "D F#3 A3 F#3 C#4 A3 D4 C#4", 80, None),
+  ("Vågen", "Upp genom Dmaj7 och ner igen, som en våg. Jämnt och mjukt.", "D F#3 A3 C#4 D4 C#4 A3 F#3", 75, None),
+  ("Polyrytm 3 mot 4", "Dingen kommer var tredje åttondel, medan takten har fyra slag. Det ger en rullande känsla som är typisk för trance-handpan.", "D t F#4 D t A4 D t | D t C#4 D t G#4 D t", 75, None),
+  ("Synkoperad trance", "Tonerna hamnar mellan slagen. Räkna högt 1-och-2-och för att hålla pulsen.", "D t A3 t t F#4 C#4 t | D t A3 t t G#4 A4 t", 75, None),
+  ("Basgroove med undersidan", "B2 och E3 under ger tung bas, höga toner svarar ovanpå.", "B2 t F#4 t E3 t G#4 t | B2 t A4 t E3 t C#5 t", 70, None),
+  ("Vaggande flow i 6/8", "Sex åttondelar per takt, betoning på 1 och 4.", "D t A3 C#4 t A3 | D t F#4 G#4 t F#4", 80, None),
+  ("Höga glitter", "De små fälten nära Dingen faller nedåt som droppar. Spela med en lätt fingertopp.", "D t A5 G#5 F#5 t D5 t | D t A5 G#5 F#5 t C#5 t", 75, None),
+  ("Drömskt med hålltoner", "Varannan åttondel är tyst. Låt tonerna klinga ut och gå från Dmaj7-färg till E-dur.", "D _ C#4 _ G#4 _ A4 _ | E3 _ B3 _ G#4 _ F#4 _", 60, None)],
+ ["Försöker lära sig alla på en gång. Ett mönster per dag räcker.", "Polyrytmen: tappar räkningen. Räkna 1-2-3 för Dingen och tryck foten på varje slag."],
+ "Du kan byta mellan tre olika mönster utan att stanna.")
+
 lesson("skapa", "Improvisera och skapa",
  "Spela fritt och bygga ett eget stycke.",
  "<p>Det fina med din skala: <strong>alla 20 toner passar ihop</strong>. Det finns inga fel toner, bara olika färger. Improvisation handlar om att <em>begränsa sig</em> och lyssna.</p><ol><li><strong>Tre toner:</strong> improvisera i två minuter med bara Ding, F#4 och A4.</li><li><strong>Fråga och svar:</strong> spela en kort fras på ovansidan, svara med en bottenton.</li><li><strong>Eko:</strong> spela en fras på fyra slag, upprepa den exakt, ändra sista tonen.</li><li><strong>Form A–B–A:</strong> A är ett groove du kan, B är en ackordföljd från Övningsläget, sedan tillbaka till A. Nu har du ett stycke!</li><li><strong>Berättelse:</strong> välj en känsla (gryning, havet, regn) och gestalta den i en minut.</li></ol><p>Spela in dig själv med telefonen en gång i veckan. Du kommer att höra framstegen.</p>",

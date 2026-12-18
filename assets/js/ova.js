@@ -63,6 +63,11 @@
       case '332': return [b, 't', 't', x(1), 't', 't', x(2), 't'];
       case 'half': return [b, 't', 't', 't', x(1), 't', x(0), 't'];
       case 'ping': return [b, x(2), b, x(1), b, x(0), b, x(1)];
+      case 'zigzag': return [b, x(0), x(1), x(0), x(2), x(1), x(3), x(2)];
+      case 'wave': return [b, x(0), x(1), x(2), x(3), x(2), x(1), x(0)];
+      case 'poly': return [b, 't', x(0), b, 't', x(1), b, 't'];
+      case 'sync': return [b, 't', x(0), 't', 't', x(2), x(1), 't'];
+      case 'dream': return [b, '_', x(1), '_', x(2), '_', x(0), '_'];
     }
     return null;
   }
@@ -71,8 +76,9 @@
     box.hidden = !pt; if (!pt) return;
     box.innerHTML = '';
     pt.forEach(function (t, i) {
-      var e = document.createElement('span'); e.className = 'tok ' + (t === 't' ? 'gh' : 'n') + (t !== 't' && isUnder(t) ? ' u' : '') + (i === on ? ' on' : '');
-      e.innerHTML = '<b>' + (t === 't' ? 't' : pretty(t)) + '</b><i>' + (t === 't' ? '&nbsp;' : hand(t).replace('V eller H', 'V/H')) + '</i>';
+      var e = document.createElement('span'); var sil = t === 't' || t === '_';
+      e.className = 'tok ' + (t === 't' ? 'gh' : t === '_' ? 'hold' : 'n') + (!sil && isUnder(t) ? ' u' : '') + (i === on ? ' on' : '');
+      e.innerHTML = '<b>' + (t === 't' ? 't' : t === '_' ? '·' : pretty(t)) + '</b><i>' + (sil ? '&nbsp;' : hand(t).replace('V eller H', 'V/H')) + '</i>';
       box.appendChild(e);
     });
   }
@@ -129,7 +135,7 @@
     var c = chord(), gap = Math.min(220, 30000 / bpm.value);
     if (st.noteMode) { play(c.notes[Math.max(0, st.n)]); return; }
     var pt = pattern(c);
-    if (pt) { pt.forEach(function (t, i) { setTimeout(function () { drawPat(c, i); if (t === 't') ghost(); else play(t); }, i * 30000 / bpm.value); }); return; }
+    if (pt) { pt.forEach(function (t, i) { setTimeout(function () { drawPat(c, i); if (t === 't') ghost(); else if (t !== '_') play(t); }, i * 30000 / bpm.value); }); return; }
     c.notes.forEach(function (n, i) { setTimeout(function () { play(n); }, i * gap); });
   }
   function step(dir) {
@@ -160,7 +166,7 @@
       st.timers.push(setTimeout(function () {
         if (st.noteMode) { st.n = i; render(); }
         if (pt) drawPat(c, i);
-        if (n === 't') ghost(); else play(n);
+        if (n === 't') ghost(); else if (n !== '_') play(n);
       }, i * beat / 2));
     });
     st.timers.push(setTimeout(function () { st.timers = []; st.c = (st.c + 1) % prog().chords.length; runChord(); }, 4 * beat));
